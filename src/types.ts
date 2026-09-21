@@ -1,0 +1,4 @@
+export type Profile = { id: string; full_name: string; campus?: string; avatar_url?: string; headline?: string; bio?: string; skills?: string[]; verified?: boolean; featured?: boolean; availability?: string; level?: string; role?: string; phone_number?: string }
+export type Service = { id: string; title: string; category?: string; description?: string; price?: number; price_label?: string; delivery_time_days?: number; profile_id?: string; profiles?: Profile }
+export type SkillSwap = { id: string; offered_skill: string; wanted_skill: string; description?: string; profile_id?: string; profiles?: Profile }
+export type Opportunity = { id: string; title: string; organization?: string; type?: string; deadline?: string; compensation?: string; eligibility?: string; description?: string; application_url?: string }
