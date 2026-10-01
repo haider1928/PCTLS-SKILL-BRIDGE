@@ -7,13 +7,13 @@ import { ToastProvider } from './components/Toast'
 import './styles.css'
 
 createRoot(document.getElementById('root')!).render(
-	<StrictMode>
-		<BrowserRouter>
-			<AuthProvider>
-				<ToastProvider>
-					<App />
-				</ToastProvider>
-			</AuthProvider>
-		</BrowserRouter>
-	</StrictMode>
+  <StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  </StrictMode>
 )

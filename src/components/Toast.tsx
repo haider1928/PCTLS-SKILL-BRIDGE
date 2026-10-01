@@ -1,11 +1,15 @@
-import React, { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
+import { CheckCircle2, Info, TriangleAlert, XCircle } from 'lucide-react'
 
-type Toast = { id: string; type: 'info' | 'success' | 'error' | 'warn'; message: string }
-const ToastContext = createContext<{ show: (type: Toast['type'], message: string) => void } | null>(null)
+type ToastType = 'info' | 'success' | 'error' | 'warn'
+type Toast = { id: string; type: ToastType; message: string }
+const ToastContext = createContext<{ show: (type: ToastType, message: string) => void } | null>(null)
 
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+const ICONS: Record<ToastType, typeof Info> = { info: Info, success: CheckCircle2, error: XCircle, warn: TriangleAlert }
+
+export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([])
-  const show = useCallback((type: Toast['type'], message: string) => {
+  const show = useCallback((type: ToastType, message: string) => {
     const id = String(Date.now()) + Math.random().toString(36).slice(2, 7)
     setToasts(t => [...t, { id, type, message }])
     setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 5000)
@@ -13,13 +17,16 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
-      <div style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 9999, display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {toasts.map(t => (
-          <div key={t.id} style={{ minWidth: 260, padding: '10px 14px', borderRadius: 8, color: 'white', background: t.type === 'success' ? '#0f6cbd' : t.type === 'error' ? '#c53030' : t.type === 'warn' ? '#d69e2e' : '#2b6cb0', boxShadow: '0 6px 18px rgba(15,20,40,0.12)' }}>
-            <div style={{ fontWeight: 700, marginBottom: 4 }}>{t.type === 'success' ? 'Success' : t.type === 'error' ? 'Error' : t.type === 'warn' ? 'Warning' : 'Info'}</div>
-            <div style={{ fontSize: 13 }}>{t.message}</div>
-          </div>
-        ))}
+      <div className="toast-stack">
+        {toasts.map(t => {
+          const Icon = ICONS[t.type]
+          return (
+            <div key={t.id} className={`toast toast-${t.type}`}>
+              <Icon size={18} />
+              <span>{t.message}</span>
+            </div>
+          )
+        })}
       </div>
     </ToastContext.Provider>
   )
